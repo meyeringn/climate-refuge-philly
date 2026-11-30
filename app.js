@@ -21,6 +21,18 @@
   let markers;
   let userPosition = null;
 
+  // Real distance from the user's location, in miles. Null until they share it:
+  // records carry no made-up "distance" values.
+  function milesFrom(location) {
+    if (!userPosition) return null;
+    const toRad = d => d * Math.PI / 180;
+    const [lat1, lng1] = userPosition;
+    const dLat = toRad(location.lat - lat1);
+    const dLng = toRad(location.lng - lng1);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(location.lat)) * Math.sin(dLng / 2) ** 2;
+    return 3958.8 * 2 * Math.asin(Math.sqrt(h));
+  }
+
   function matchesFilters(location) {
     const query = searchInput.value.trim().toLowerCase();
     const selected = checkboxes.filter(box => box.checked).map(box => box.value);
@@ -39,7 +51,9 @@
       ["confirmed", "reported"].includes(location.features[feature])
     );
 
-    return queryMatch && featureMatch && location.distance <= maxDistance;
+    const distance = milesFrom(location);
+    const distanceMatch = distance === null || distance <= maxDistance;
+    return queryMatch && featureMatch && distanceMatch;
   }
 
   function statusText(status) {
@@ -75,26 +89,31 @@
             <h3>${safeText(location.name)}</h3>
             <p class="address">${safeText(location.address)}</p>
           </div>
-          <span class="distance-chip">${Number(location.distance).toFixed(1)} mi</span>
+          ${milesFrom(location) === null ? "" : `<span class="distance-chip">${milesFrom(location).toFixed(1)} mi</span>`}
         </div>
         <div class="feature-grid">${features}</div>
         <div class="card-footer">
-          <span><strong>Nearby transit:</strong> ${safeText(location.transit)}</span>
+          ${location.transit ? `<span><strong>Nearby transit:</strong> ${safeText(location.transit)}</span>` : ""}
           <button type="button" data-report="${safeText(location.id)}">Report an update</button>
         </div>
+        ${location.notes ? `<p class="card-notes">${safeText(location.notes)}</p>` : ""}
+        ${location.phone ? `<p class="address">Phone: <a href="tel:${safeText(location.phone.replace(/[^0-9+]/g, ""))}">${safeText(location.phone)}</a></p>` : ""}
         ${websiteLink}
-        <p class="address">Last checked: ${safeText(location.verified)}</p>
+        <p class="address">Last checked: ${safeText(location.verified)}${location.source ? ` · Source: ${safeText(location.source)}` : ""}</p>
       </article>
     `;
   }
 
   function filteredLocations() {
-    return locations.filter(matchesFilters);
+    const list = locations.filter(matchesFilters);
+    if (userPosition) list.sort((a, b) => milesFrom(a) - milesFrom(b));
+    return list;
   }
 
   function render() {
     const filtered = filteredLocations();
-    resultCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "location" : "locations"}`;
+    resultCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "location" : "locations"}` +
+      (userPosition ? ", nearest first" : ". Use your location to see distances and filter by travel distance.");
     listView.innerHTML = filtered.length
       ? filtered.map(renderCard).join("")
       : `
@@ -204,10 +223,8 @@
     navigator.geolocation.getCurrentPosition(position => {
       userPosition = [position.coords.latitude, position.coords.longitude];
       button.textContent = "Location added";
-      if (map) {
-        map.setView(userPosition, 13);
-        updateMap(filteredLocations());
-      }
+      render();
+      if (map) map.setView(userPosition, 13);
     }, () => {
       button.textContent = "Could not use location";
     }, { enableHighAccuracy: false, timeout: 8000 });
