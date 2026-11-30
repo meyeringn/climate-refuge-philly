@@ -16,12 +16,12 @@ Every location is a record in `locations.js`. Here's the shape each one follows:
   zip: "19100",
   lat: 39.9526,
   lng: -75.1652,
-  distance: 0,
   verified: "Month Year",
   transit: "Nearby SEPTA service",
   website: "https://example.org",
   phone: "",
   notes: "Important public note",
+  source: "Dataset or person the record came from",
   features: {
     stepFree: "unknown",
     restroom: "unknown",
@@ -49,7 +49,7 @@ If you're not sure which one applies, use `unknown`. A blank is honest. A guesse
 
 ## Keeping receipts
 
-Right now, source and verification dates are tracked outside the public record while we're still building this out. Before this goes live for real, that changes — every claim needs a source field or a verification log a user could trace back to, the same way you'd want to check a claim before repeating it to a neighbor.
+Every record now has a `source` field naming the City dataset it came from, and `verified` is the month the data was last pulled. `locations.js` is **generated**. Don't edit it by hand: change `scripts/build_locations.py`, or report a correction so the source can be fixed. `tests/locations.test.js` enforces the rules on this page. It fails if any feature is marked "confirmed" without an official per-site source, if a status other than confirmed, reported or unknown appears, or if a record drops the "call before you go" note.
 
 ## The rule that matters most
 

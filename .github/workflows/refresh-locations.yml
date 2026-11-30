@@ -1,0 +1,42 @@
+name: Refresh locations
+
+# Rebuilds locations.js from City of Philadelphia open data: weekly all year,
+# daily June through September (heat season), and by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 10 * * 1"        # Mondays
+    - cron: "23 10 * 6-9 *"      # daily in heat season
+  push:
+    paths:
+      - "scripts/build_locations.py"
+      - ".github/workflows/refresh-locations.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build from City data
+        run: python scripts/build_locations.py
+      - name: Check the data
+        run: node --test tests/locations.test.js
+      - name: Save if anything changed
+        run: |
+          git config user.name "climate-refuge-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add locations.js data/raw/cooling.json data/raw/libraries.json data/raw/zip-cache.json
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git commit -m "Refresh locations from City open data (automated)"
+          git pull --rebase --quiet
+          git push

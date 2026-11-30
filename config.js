@@ -27,7 +27,7 @@ window.CRF_CONFIG = {
       langLabel: "Español",
       langAriaLabel: "Cambiar a español",
 
-      prototypeNotice: "Prototype: sample locations only",
+      prototypeNotice: "City of Philadelphia open data, refreshed weekly. Call 311 to confirm before you go.",
       highContrast: "High contrast",
       standardContrast: "Standard contrast",
 
@@ -73,7 +73,7 @@ window.CRF_CONFIG = {
       clearFilters: "Clear filters",
       viewList: "List",
       viewMap: "Map",
-      mapNote: "Map tiles \u00a9 OpenStreetMap contributors. Locations are demonstration data.",
+      mapNote: "Map tiles \u00a9 OpenStreetMap contributors. Locations: City of Philadelphia open data.",
 
       resultCount: function (n) {
         return "Showing " + n + " " + (n === 1 ? "location" : "locations");
@@ -131,7 +131,7 @@ window.CRF_CONFIG = {
       langLabel: "English",
       langAriaLabel: "Switch to English",
 
-      prototypeNotice: "Prototipo: solo ubicaciones de muestra",
+      prototypeNotice: "Datos abiertos de la Ciudad de Filadelfia, actualizados cada semana. Llama al 311 para confirmar antes de ir.",
       highContrast: "Alto contraste",
       standardContrast: "Contraste normal",
 
@@ -177,7 +177,7 @@ window.CRF_CONFIG = {
       clearFilters: "Borrar filtros",
       viewList: "Lista",
       viewMap: "Mapa",
-      mapNote: "Mosaicos de mapa \u00a9 colaboradores de OpenStreetMap. Las ubicaciones son datos de demostraci\u00f3n.",
+      mapNote: "Mosaicos de mapa \u00a9 colaboradores de OpenStreetMap. Ubicaciones: datos abiertos de la Ciudad de Filadelfia.",
 
       resultCount: function (n) {
         return "Mostrando " + n + " " + (n === 1 ? "ubicaci\u00f3n" : "ubicaciones");

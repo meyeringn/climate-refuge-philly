@@ -6,7 +6,7 @@ When it's 98 degrees on the Broad Street Line platform and you can't remember th
 
 Philadelphia is the case study. The model is designed for any city.
 
-This is a prototype -- a working sketch of what the real thing could be, built to get feedback before it becomes something people in Kensington, Hunting Park, or Southwest Philly actually rely on during a heat emergency.
+It now runs on **real City of Philadelphia data**: every site the City lists as a cooling site, plus every Free Library branch (81 places as of November 2026), refreshed automatically every week and every day in heat season. It's still young, so every card says where its information came from and to call 311 before you go.
 
 ## What makes this different
 
@@ -29,7 +29,8 @@ Three design commitments set this apart:
 - Browser geolocation, opt-in
 - High-contrast mode and reduced-motion support
 - Community report form (GitHub issues or clipboard for non-GitHub users)
-- Twelve demonstration locations across diverse Philadelphia neighborhoods, including heat-vulnerable areas
+- 81 real locations from City open data: City cooling sites (PHA community centers, Parks & Recreation centers, community partner sites, libraries) and every Free Library branch
+- Real distances from your location, nearest first, once you share it (no location is ever sent anywhere)
 
 ## Why this matters
 
@@ -74,7 +75,12 @@ Then visit `http://localhost:8000`.
 
 ## Data sources and methodology
 
-Not yet real -- this is where verified data (city cooling center lists, PWD water fountain locations, accessible restroom data, etc.) will live once the prototype moves past demo mode. Flagged here as an open item, not swept under the rug.
+- **City of Philadelphia, Warming & Cooling Sites** (`Warming_Cooling_Sites_pub`, published by the City's GIS team): sites marked as cooling sites. Air conditioning is **confirmed** for these. Step-free entrance, drinking water and restrooms are **reported** when the City listing says yes, and **unknown** otherwise.
+- **City of Philadelphia, Free Library locations** (`library_locations`): every branch, with phone and website. Air conditioning is **reported**, because the Health Department says branches are air-conditioned but doesn't confirm each one.
+- **U.S. Census geocoder:** fills in ZIP codes the City listing leaves out.
+- **Philadelphia neighborhoods:** OpenDataPhilly / Abaca Labs (CC BY 4.0).
+
+`scripts/build_locations.py` builds `locations.js`, and `.github/workflows/refresh-locations.yml` runs it weekly (daily June–September), but only commits when the data passes `tests/locations.test.js`. Seating, quieter space, air filtration and power for medical equipment stay **unknown** until there's a source: still an open item, flagged here rather than swept under the rug.
 
 ## Tech stack
 
