@@ -1,60 +1,157 @@
-Skip to report form
-Community reports improve the map. They do not update listings automatically.
-High contrast
-Climate RefugePhiladelphia Back to refuge finder
-Help keep this useful
-Report a location update
-Tell us about a barrier, a service change, incorrect information, or something that worked well. Reports should describe what you directly observed.
-Urgent safety issue? Contact the location or emergency services directly. This form is not monitored in real time.
-What did you notice?
-Fields marked “required” must be completed.
-Location * required
-              Choose a location
-              A location not listed
-            
-The location may already be selected if you opened this form from a refuge card.
-Type of update * required
-              Choose one
-              Accessibility barrier
-              Accessibility feature confirmed
-              Hours or closure
-              Cooling or air-quality service
-              Power, water, or restroom issue
-              Transit access issue
-              Incorrect listing information
-              Other
-            
-Feature involved
-              Not sure or not applicable
-              Step-free entrance
-              Door access
-              Elevator
-              Accessible restroom
-              Indoor seating
-              Quieter space
-              Air conditioning
-              Air filtration
-              Drinking water
-              Power outlets
-              Transit connection
-              Hours
-            
-Date observed * required
-Current status
-              Not sure
-              Still happening
-              Temporary issue
-              Resolved
-              Feature confirmed and working
-            
-What happened? * required
-Include practical details, such as which entrance you used or whether staff offered another option. Do not include medical or other sensitive personal information.
-0 of 1,500 characters
-Before submitting
-I am sharing a good-faith report based on what I observed. Required
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b4f6c">
+  <meta name="description" content="Report an accessibility barrier, a service change, or a confirmed feature at a Climate Refuge Philly location.">
+  <meta name="robots" content="noindex">
+  <title>Report a location update · Climate Refuge Philly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to report form</a>
 
-Create GitHub report Copy report text
-Creating a GitHub report opens a prefilled public issue. You can review it before posting. The copy option works without a GitHub account.
-Climate Refuge Philly
-Built for practical, accessible climate resilience.
-Community reports require review before they change the public map.
+  <header class="site-header">
+    <div class="utility-strip" role="note" aria-label="Site status">
+      <span>Community reports improve the map. They do not update listings automatically.</span>
+      <div style="display:flex;gap:.75rem">
+        <button id="contrastToggle" class="text-button" type="button" aria-pressed="false">High contrast</button>
+      </div>
+    </div>
+
+    <div class="brand-row wrap">
+      <a class="brand" href="./">
+        <span class="bell-mark" aria-hidden="true">CR</span>
+        <span>
+          <strong>Climate Refuge</strong>
+          <small>Philly</small>
+        </span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="./">Back to refuge finder</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="finder-section wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Help keep this useful</p>
+        <h1 class="report-title">Report a location update</h1>
+        <p>Tell us about a barrier, a service change, incorrect information, or something that worked well. Reports should describe what you directly observed.</p>
+      </div>
+
+      <div class="report-layout">
+        <p class="report-urgent" role="note"><strong>Urgent safety issue?</strong> Contact the location or emergency services directly. This form is not monitored in real time.</p>
+
+        <form id="reportForm" class="filter-panel report-form" novalidate>
+          <h2 class="report-subhead">What did you notice?</h2>
+          <p class="field-hint">Fields marked “required” must be completed.</p>
+
+          <div id="formErrors" class="form-errors" tabindex="-1" role="alert" hidden></div>
+
+          <div class="field-group">
+            <label for="locationSelect">Location <span class="req">* required</span></label>
+            <select id="locationSelect" name="location" required aria-describedby="locationHint">
+              <option value="">Choose a location</option>
+              <option value="other">A location not listed</option>
+            </select>
+            <p id="locationHint" class="field-hint">The location may already be selected if you opened this form from a refuge card.</p>
+          </div>
+
+          <div id="otherLocationGroup" class="field-group" hidden>
+            <label for="otherLocation">Location name and address <span class="req">* required</span></label>
+            <input id="otherLocation" name="otherLocation" type="text" autocomplete="off">
+          </div>
+
+          <div class="field-group">
+            <label for="reportType">Type of update <span class="req">* required</span></label>
+            <select id="reportType" name="reportType" required>
+              <option value="">Choose one</option>
+              <option>Accessibility barrier</option>
+              <option>Accessibility feature confirmed</option>
+              <option>Hours or closure</option>
+              <option>Cooling or air-quality service</option>
+              <option>Power, water, or restroom issue</option>
+              <option>Transit access issue</option>
+              <option>Incorrect listing information</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="feature">Feature involved</label>
+            <select id="feature" name="feature">
+              <option value="">Not sure or not applicable</option>
+              <option>Step-free entrance</option>
+              <option>Door access</option>
+              <option>Elevator</option>
+              <option>Accessible restroom</option>
+              <option>Indoor seating</option>
+              <option>Quieter space</option>
+              <option>Air conditioning</option>
+              <option>Air filtration</option>
+              <option>Drinking water</option>
+              <option>Power outlets</option>
+              <option>Transit connection</option>
+              <option>Hours</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="observedDate">Date observed <span class="req">* required</span></label>
+            <input id="observedDate" name="observedDate" type="date" required>
+          </div>
+
+          <div class="field-group">
+            <label for="status">Current status</label>
+            <select id="status" name="status">
+              <option>Not sure</option>
+              <option>Still happening</option>
+              <option>Temporary issue</option>
+              <option>Resolved</option>
+              <option>Feature confirmed and working</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="details">What happened? <span class="req">* required</span></label>
+            <p id="detailsHint" class="field-hint">Include practical details, such as which entrance you used or whether staff offered another option. Do not include medical or other sensitive personal information.</p>
+            <textarea id="details" name="details" rows="6" maxlength="1500" required aria-describedby="detailsHint detailsCount"></textarea>
+            <p id="detailsCount" class="field-hint" aria-live="polite">0 of 1,500 characters</p>
+          </div>
+
+          <fieldset>
+            <legend>Before submitting</legend>
+            <label class="check-row"><input id="accuracyCheck" name="accuracyCheck" type="checkbox" required> <span>I am sharing a good-faith report based on what I observed. <span class="req">Required</span></span></label>
+          </fieldset>
+
+          <div class="report-actions">
+            <button class="button primary" type="submit">Create GitHub report</button>
+            <button id="copyReport" class="button secondary" type="button">Copy report text</button>
+          </div>
+          <p class="field-hint">Creating a GitHub report opens a prefilled public issue. You can review it before posting. The copy option works without a GitHub account.</p>
+          <p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><strong>Climate Refuge Philly</strong><p>Built for practical, accessible climate resilience.</p></div>
+      <p>Community reports require review before they change the public map. <a href="https://github.com/meyeringn/climate-refuge-philly/blob/main/ACCESSIBILITY.md">Accessibility statement</a></p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="locations.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>

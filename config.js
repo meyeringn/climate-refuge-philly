@@ -3,6 +3,7 @@ window.CRF_CONFIG = {
   defaultZoom: 12,
   defaultDistanceMiles: 5,
   reportFormUrl: "report.html",
+  githubRepoUrl: "https://github.com/meyeringn/climate-refuge-philly",
 
   statusLabels: {
     confirmed: "Confirmed",

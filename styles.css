@@ -174,3 +174,19 @@ footer p { margin-bottom: 0; }
   font-size: 0.95rem;
   line-height: 1.5;
 }
+
+/* Report form (report.html) and 404 page. New selectors only; the finder page is unchanged. */
+.report-form input[type="text"], .report-form input[type="date"], .report-form textarea { width: 100%; margin-top: .45rem; min-height: 48px; padding: .65rem .75rem; background: #fff; border: 2px solid var(--ink); border-radius: 2px; font: inherit; color: inherit; }
+.report-form textarea { min-height: 9rem; resize: vertical; }
+.report-layout { max-width: 820px; }
+.report-form { position: static; }
+.report-title { font-size: clamp(2.3rem, 5vw, 4rem); letter-spacing: -.035em; margin-bottom: .75rem; }
+.report-subhead { font-size: 1.45rem; letter-spacing: 0; margin-bottom: .35rem; }
+.report-urgent { margin: 0 0 1.5rem; padding: .9rem 1rem; background: var(--blue-dark); color: #fff; border: 3px solid var(--ink); }
+.field-hint { margin: .35rem 0 0; color: var(--muted); font-size: .95rem; }
+.req { font-family: "IBM Plex Mono", monospace; font-size: .8rem; font-weight: 600; color: var(--brick); }
+.form-errors { margin: 0 0 1.35rem; padding: 1rem; background: var(--paper-2); border: 3px solid var(--brick); }
+.form-errors ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.report-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .5rem; }
+.copy-status { margin: .75rem 0 0; font-weight: 700; }
+.not-found { padding-block: 84px; max-width: 760px; }

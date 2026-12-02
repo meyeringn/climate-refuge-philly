@@ -199,6 +199,7 @@
       if (showMap) {
         initializeMap();
         setTimeout(() => {
+          if (!map) return; // Leaflet failed to load (offline or CDN down); the list view still works.
           map.invalidateSize();
           updateMap(filteredLocations());
         }, 50);
