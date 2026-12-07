@@ -2,6 +2,8 @@
 
 When it's 98 degrees on the Broad Street Line platform and you can't remember the last time you drank water, you don't need a dashboard -- you need a place to go. Climate Refuge Philly is a mobile-first tool that helps you find somewhere nearby to cool down, catch a breath of cleaner air, sit for a minute, refill a water bottle, use an accessible restroom, or plug in a wheelchair, CPAP, or phone when it matters most.
 
+**Live tool:** https://meyeringn.github.io/climate-refuge-philly/
+
 **Data last verified:** November 2026
 
 Philadelphia is the case study. The model is designed for any city.
@@ -50,9 +52,9 @@ This tool is built to be forked. Here's what it takes:
 
 No build step. No API keys. No backend to maintain. If you can edit HTML and push to GitHub Pages, you can deploy this for your city tonight.
 
-## Before this goes anywhere near "public safety resource"
+## Before you rely on it
 
-**All location data in this version is placeholder.** None of it has been field-verified. Before this tool is promoted, shared, or relied on by anyone, every location needs to be confirmed for current hours, actual accessibility (not assumed), and whether it's still operating as a cooling/refuge site at all. Treat this as a prototype, not a resource, until that happens.
+Every location comes from City of Philadelphia open data (see "Data sources and methodology" below), but none has been field-verified by this project. Hours change, and accessibility details are only as good as the City's listing, which is why each one is marked `confirmed`, `reported`, or `unknown`. Call 311 or the site before you go, especially during a heat emergency. Field checks and community reports are the most important next step.
 
 ## Run it locally
 
