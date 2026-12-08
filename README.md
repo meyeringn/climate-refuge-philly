@@ -1,5 +1,7 @@
 # Climate Refuge Philly
 
+[![Share card for ClimateRefuge Philly, reading: Where can I go to cool down, breathe cleaner air, or charge medical equipment?](og-image.png)](https://meyeringn.github.io/climate-refuge-philly/)
+
 When it's 98 degrees on the Broad Street Line platform and you can't remember the last time you drank water, you don't need a dashboard -- you need a place to go. Climate Refuge Philly is a mobile-first tool that helps you find somewhere nearby to cool down, catch a breath of cleaner air, sit for a minute, refill a water bottle, use an accessible restroom, or plug in a wheelchair, CPAP, or phone when it matters most.
 
 **Live tool:** https://meyeringn.github.io/climate-refuge-philly/
