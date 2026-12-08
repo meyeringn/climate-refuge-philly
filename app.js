@@ -21,6 +21,44 @@
   let markers;
   let userPosition = null;
 
+  // ---- Language (English / Español). Every string lives in config.i18n. ----
+  const LANG_KEY = "crf.lang";
+  const FEATURE_KEYS = {
+    stepFree: "featureStepFree", restroom: "featureRestroom", seating: "featureSeating", quiet: "featureQuiet",
+    airConditioning: "featureAC", cleanAir: "featureCleanAir", water: "featureWater", power: "featurePower"
+  };
+  const STATUS_KEYS = { confirmed: "statusConfirmed", reported: "statusReported", unknown: "statusUnknown" };
+  function savedLang() {
+    const fromUrl = new URLSearchParams(location.search).get("lang");
+    if (fromUrl && config.i18n[fromUrl]) return fromUrl;
+    try { const v = localStorage.getItem(LANG_KEY); if (v && config.i18n[v]) return v; } catch (e) { /* storage off */ }
+    return (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
+  }
+  let lang = savedLang();
+  function t(key, ...args) {
+    const value = (config.i18n[lang] && config.i18n[lang][key] !== undefined) ? config.i18n[lang][key] : config.i18n.en[key];
+    return typeof value === "function" ? value(...args) : value;
+  }
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const value = t(el.dataset.i18n);
+      if (typeof value === "string") el.textContent = value;
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+    document.querySelectorAll("[data-advisor-link]").forEach(a => {
+      const url = new URL(a.getAttribute("href"));
+      if (lang === "es") url.searchParams.set("lang", "es"); else url.searchParams.delete("lang");
+      a.setAttribute("href", url.toString());
+    });
+    const langButton = document.getElementById("langToggle");
+    langButton.textContent = t("langLabel");
+    langButton.setAttribute("aria-label", t("langAriaLabel"));
+    langButton.setAttribute("lang", lang === "en" ? "es" : "en");
+    const contrast = document.getElementById("contrastToggle");
+    contrast.textContent = document.body.classList.contains("high-contrast") ? t("standardContrast") : t("highContrast");
+  }
+
   // Real distance from the user's location, in miles. Null until they share it:
   // records carry no made-up "distance" values.
   function milesFrom(location) {
@@ -57,7 +95,7 @@
   }
 
   function statusText(status) {
-    return config.statusLabels[status] || config.statusLabels.unknown;
+    return t(STATUS_KEYS[status] || "statusUnknown");
   }
 
   function safeText(value) {
@@ -73,12 +111,12 @@
     const features = Object.entries(location.features).map(([key, status]) => `
       <div class="feature">
         <span class="status-dot status-${safeText(status)}" aria-hidden="true"></span>
-        <span>${safeText(config.featureLabels[key] || key)}: <strong>${safeText(statusText(status))}</strong></span>
+        <span>${safeText(FEATURE_KEYS[key] ? t(FEATURE_KEYS[key]) : key)}: <strong>${safeText(statusText(status))}</strong></span>
       </div>
     `).join("");
 
     const websiteLink = location.website
-      ? `<a href="${safeText(location.website)}" target="_blank" rel="noopener">Official website</a>`
+      ? `<a href="${safeText(location.website)}" target="_blank" rel="noopener">${safeText(t("cardWebsite"))}</a>`
       : "";
 
     return `
@@ -93,13 +131,13 @@
         </div>
         <div class="feature-grid">${features}</div>
         <div class="card-footer">
-          ${location.transit ? `<span><strong>Nearby transit:</strong> ${safeText(location.transit)}</span>` : ""}
-          <button type="button" data-report="${safeText(location.id)}">Report an update</button>
+          ${location.transit ? `<span><strong>${safeText(t("cardTransit"))}</strong> ${safeText(location.transit)}</span>` : ""}
+          <button type="button" data-report="${safeText(location.id)}">${safeText(t("cardReport"))}</button>
         </div>
         ${location.notes ? `<p class="card-notes">${safeText(location.notes)}</p>` : ""}
-        ${location.phone ? `<p class="address">Phone: <a href="tel:${safeText(location.phone.replace(/[^0-9+]/g, ""))}">${safeText(location.phone)}</a></p>` : ""}
+        ${location.phone ? `<p class="address">${safeText(t("cardPhone"))} <a href="tel:${safeText(location.phone.replace(/[^0-9+]/g, ""))}">${safeText(location.phone)}</a></p>` : ""}
         ${websiteLink}
-        <p class="address">Last checked: ${safeText(location.verified)}${location.source ? ` · Source: ${safeText(location.source)}` : ""}</p>
+        <p class="address">${safeText(t("cardLastChecked"))} ${safeText(location.verified)}${location.source ? ` · ${safeText(t("cardSource"))} ${safeText(location.source)}` : ""}</p>
       </article>
     `;
   }
@@ -112,14 +150,13 @@
 
   function render() {
     const filtered = filteredLocations();
-    resultCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "location" : "locations"}` +
-      (userPosition ? ", nearest first" : ". Use your location to see distances and filter by travel distance.");
+    resultCount.textContent = t("resultCount", filtered.length) + (userPosition ? t("resultNearest") : t("resultHint"));
     listView.innerHTML = filtered.length
       ? filtered.map(renderCard).join("")
       : `
         <div class="empty-state">
-          <h3>Nothing nearby checks every box yet.</h3>
-          <p>Try a larger travel distance, remove one filter, or search another neighborhood.</p>
+          <h3>${safeText(t("emptyHeading"))}</h3>
+          <p>${safeText(t("emptyText"))}</p>
         </div>`;
     updateMap(filtered);
   }
@@ -157,7 +194,7 @@
         fillColor: "#0b4f6c",
         fillOpacity: 1
       })
-        .bindPopup("Your approximate location")
+        .bindPopup(safeText(t("locationYou")))
         .addTo(markers);
     }
   }
@@ -210,24 +247,24 @@
   document.getElementById("contrastToggle").addEventListener("click", event => {
     const active = document.body.classList.toggle("high-contrast");
     event.currentTarget.setAttribute("aria-pressed", String(active));
-    event.currentTarget.textContent = active ? "Standard contrast" : "High contrast";
+    event.currentTarget.textContent = active ? t("standardContrast") : t("highContrast");
   });
 
   document.getElementById("useLocation").addEventListener("click", event => {
     const button = event.currentTarget;
     if (!navigator.geolocation) {
-      button.textContent = "Location unavailable";
+      button.textContent = t("locationUnavailable");
       return;
     }
 
-    button.textContent = "Finding you…";
+    button.textContent = t("locationFinding");
     navigator.geolocation.getCurrentPosition(position => {
       userPosition = [position.coords.latitude, position.coords.longitude];
-      button.textContent = "Location added";
+      button.textContent = t("locationAdded");
       render();
       if (map) map.setView(userPosition, 13);
     }, () => {
-      button.textContent = "Could not use location";
+      button.textContent = t("locationFailed");
     }, { enableHighAccuracy: false, timeout: 8000 });
   });
 
@@ -236,5 +273,13 @@
     if (button) openReportForm(button.dataset.report);
   });
 
+  document.getElementById("langToggle").addEventListener("click", () => {
+    lang = lang === "en" ? "es" : "en";
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* storage off */ }
+    applyLang();
+    render();
+  });
+
+  applyLang();
   render();
 })();

@@ -124,7 +124,16 @@ window.CRF_CONFIG = {
       featureAC: "Air conditioning",
       featureCleanAir: "Enhanced air filtration",
       featureWater: "Drinking water",
-      featurePower: "Power outlets"
+      featurePower: "Power outlets",
+      resultNearest: ", nearest first",
+      resultHint: ". Use your location to see distances and filter by travel distance.",
+      cardPhone: "Phone:",
+      cardSource: "Source:",
+      powerHint: "Power out at home, and someone uses medical equipment?",
+      powerHintAdvisor: "Get PECO and shutoff-protection numbers in the Climate Civic Action Advisor",
+      relatedTitle: "More Philadelphia climate tools",
+      relatedAdvisor: "Climate Civic Action Advisor: who to call about heat, water, air, trees or power",
+      relatedVitalGrid: "VitalGrid: where people who rely on powered medical equipment live, by ZIP code"
     },
 
     es: {
@@ -228,6 +237,15 @@ window.CRF_CONFIG = {
       featureAC: "Aire acondicionado",
       featureCleanAir: "Filtraci\u00f3n de aire mejorada",
       featureWater: "Agua potable",
-      featurePower: "Tomas de corriente"
+      featurePower: "Tomas de corriente",
+      resultNearest: ", las más cercanas primero",
+      resultHint: ". Usa tu ubicación para ver distancias y filtrar por distancia.",
+      cardPhone: "Teléfono:",
+      cardSource: "Fuente:",
+      powerHint: "¿Se fue la luz en casa y alguien usa equipo médico?",
+      powerHintAdvisor: "Consulta los números de PECO y de protección contra cortes en el Asesor de Acción Cívica Climática",
+      relatedTitle: "Más herramientas climáticas de Filadelfia",
+      relatedAdvisor: "Asesor de Acción Cívica Climática: a quién llamar sobre calor, agua, aire, árboles o luz",
+      relatedVitalGrid: "VitalGrid: dónde viven, por código postal, las personas que dependen de equipos médicos eléctricos"
     }
   }};
