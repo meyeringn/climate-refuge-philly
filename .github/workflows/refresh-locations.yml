@@ -8,6 +8,7 @@ on:
     - cron: "23 10 * * 1"        # Mondays
     - cron: "23 10 * 6-9 *"      # daily in heat season
   push:
+    branches: [main]   # commits data, so never run on pull request branches
     paths:
       - "scripts/build_locations.py"
       - ".github/workflows/refresh-locations.yml"
