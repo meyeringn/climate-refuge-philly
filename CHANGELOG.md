@@ -4,6 +4,8 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+- Fix the map. The security (SRI) code for the map stylesheet was wrong, so browsers blocked it and the map view came up blank. A browser test now opens the map on every change.
+- Run the English/Spanish parity test on every change. It existed, but the workflow never ran it.
 - Pin every GitHub Action to an exact commit, add an OpenSSF Scorecard check, a standard row of README badges, and this changelog.
 
 ## [v1.0.0] - 2026-12-11
