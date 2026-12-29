@@ -6,6 +6,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -13,4 +14,13 @@ jobs:
           node-version: 22
       - run: |
           node --check app.js && node --check config.js
-          node --test tests/locations.test.js
+          node --test tests/*.test.js
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Browser test (the map really displays)
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          npm install --no-save --no-package-lock --no-audit --no-fund leaflet@1.9.4
+          python tests/map.py
